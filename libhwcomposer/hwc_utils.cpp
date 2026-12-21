@@ -82,7 +82,7 @@ uint32_t stdRefreshRates[] = { 30, 24, 48, 60 };
 static uint32_t getFBformat(fb_var_screeninfo vinfo) {
     uint32_t fbformat = HAL_PIXEL_FORMAT_RGBA_8888;
 
-#ifdef GET_FRAMEBUFFER_FORMAT_FROM_HWC
+#if defined(GET_FRAMEBUFFER_FORMAT_FROM_HWC) || defined(USE_RGB_565)
     // Here, we are adding the formats that are supported by both GPU and MDP.
     // The formats that fall in this category are RGBA_8888, RGB_565, RGB_888
     switch(vinfo.bits_per_pixel) {

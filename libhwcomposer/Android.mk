@@ -21,6 +21,9 @@ LOCAL_SHARED_LIBRARIES        := $(common_libs) libEGL liboverlay \
                                  libbinder libmedia
 
 LOCAL_CFLAGS                  := $(common_flags) -DLOG_TAG=\"qdhwcomposer\"
+ifeq ($(BOARD_USE_RGB_565),true)
+    LOCAL_CFLAGS += -DUSE_RGB_565
+endif
 ifeq ($(TARGET_USES_QCOM_BSP),true)
 LOCAL_SHARED_LIBRARIES += libskia
 ifeq ($(GET_FRAMEBUFFER_FORMAT_FROM_HWC),true)
